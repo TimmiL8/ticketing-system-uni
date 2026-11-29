@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticketing System – клієнт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ticketing System</h1>
+    <p class="sub">Клієнтська частина (Render Static Site) · API: <span id="api"></span> · стан: <span id="health" class="badge">…</span></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Заходи</h2>
+      <table id="events">
+        <thead><tr><th>Назва</th><th>Майданчик</th><th>Початок</th><th>Стан</th><th>Продано / вільно</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="cols">
+      <form id="venue-form">
+        <h2>Новий майданчик</h2>
+        <label>Назва <input name="name" required minlength="2" maxlength="150"></label>
+        <label>Місто <input name="city" required minlength="2" maxlength="100"></label>
+        <label>Місткість <input name="seats" type="number" min="1" max="100000" required></label>
+        <button>Створити майданчик</button>
+      </form>
+
+      <form id="event-form">
+        <h2>Новий захід</h2>
+        <label>Назва <input name="title" required minlength="5" maxlength="150"></label>
+        <label>Майданчик <select name="venueId" id="venue-select" required></select></label>
+        <label>Тип <select name="category">
+          <option>Concert</option><option>Theatre</option><option>Sport</option>
+          <option>Festival</option><option>StandUp</option><option>Other</option></select></label>
+        <label>Початок <input name="startsAt" type="datetime-local" required></label>
+        <label>Місць <input name="capacity" type="number" min="1" required></label>
+        <label>Ціна, грн <input name="basePrice" type="number" min="0" step="0.01" required></label>
+        <button>Створити захід</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Майданчики</h2>
+      <table id="venues">
+        <thead><tr><th>Id</th><th>Назва</th><th>Місто</th><th>Місткість</th><th>Заходів</th><th>Продано квитків</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="admin">
+      <label>Ключ адміністратора (для видалення) <input id="admin-key" type="password" autocomplete="off"></label>
+    </section>
+    <div id="message" role="status"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

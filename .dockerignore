@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.git/
+.ctl/
+.chrome/
+shots/
+steps/
+tools/
+web/
+*.md
+*.docx
+*.pdf
+lab.sh
+render.yaml

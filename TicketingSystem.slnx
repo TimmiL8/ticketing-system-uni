@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="TicketingSystem.Domain/TicketingSystem.Domain.csproj" />
+    <Project Path="TicketingSystem.Infrastructure/TicketingSystem.Infrastructure.csproj" />
+    <Project Path="TicketingSystem.Services/TicketingSystem.Services.csproj" />
+    <Project Path="TicketingSystem.Api/TicketingSystem.Api.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,48 @@
+# Render Blueprint: база PostgreSQL, Web API у Docker-контейнері і статичний клієнт.
+# Секрети не зберігаються у файлі: пароль бази Render підставляє сам (fromDatabase),
+# а ключ адміністратора вводиться під час створення Blueprint (sync: false).
+databases:
+  - name: ticketing-db
+    databaseName: ticketing
+    user: ticketing
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: ticketing-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: ticketing-db
+          property: connectionString
+      - key: Cors__AllowedOrigins
+        fromService:
+          name: ticketing-web
+          type: web
+          property: host
+      - key: Security__AdminApiKey
+        sync: false
+
+  - type: web
+    name: ticketing-web
+    runtime: static
+    buildCommand: sh web/build.sh
+    staticPublishPath: web/dist
+    envVars:
+      - key: API_HOST
+        fromService:
+          name: ticketing-api
+          type: web
+          property: host

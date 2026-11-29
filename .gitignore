@@ -1,0 +1,19 @@
+bin/
+obj/
+.ctl/
+.chrome/
+shots/
+.DS_Store
+# секрети не зберігаються в репозиторії
+*.key
+*.crt
+secrets.json
+.env
+web/dist/
+# службові файли раннера лабораторної
+lab.sh
+steps/
+tools/SwaggerDriver/
+tools/swagger-helper.js
+tools/sqlview.py
+tools/Cdp/
