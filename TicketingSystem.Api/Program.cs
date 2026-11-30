@@ -54,6 +54,8 @@ builder.Services.AddSwaggerGen(c =>
 // Cors:AllowedOrigins – адреси через кому; на Render сюди потрапляє хост статичного сайту
 var allowedOrigins = (builder.Configuration["Cors:AllowedOrigins"] ?? "")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+    // fromService.host на Render – внутрішнє ім'я сервісу; публічна адреса – <ім'я>.onrender.com
+    .Select(o => o.Contains("://") || o.Contains('.') || o.StartsWith("localhost") ? o : o + ".onrender.com")
     .Select(o => o.Contains("://") ? o : "https://" + o)
     .ToArray();
 builder.Services.AddCors(o => o.AddPolicy("Frontend", p => p
